@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='utf-8'?>
+<widget id="uk.co.workingedge.cordova.plugin.wearable.example"
+        version="1.0.0"
+        xmlns="http://www.w3.org/ns/widgets"
+        xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:cdv="http://cordova.apache.org/ns/1.0"
+>
+    <name>Wearable Plugin example</name>
+    <description>An example Apache Cordova app project to demonstrate usage of cordova-plugin-wearable</description>
+    <author email="dave@workingedge.co.uk">Dave Alden</author>
+
+    <content src="index.html" />
+    <!-- Comment in the line below and comment out the line above to use the test harness -->
+    <!-- <content src="cdvtests/index.html" /> -->
+    
+    <allow-intent href="http://*/*" />
+    <allow-intent href="https://*/*" />
+
+    <platform name="android"></platform>
+
+    <platform name="ios">
+        <preference name="deployment-target" value="15.0" />
+        <preference name="SwiftVersion" value="5.0" />
+        <config-file target="*-Info.plist" parent="WKWatchOnlyApp">
+            <false/>
+        </config-file>
+        <framework src="Foundation.framework"/>
+        <framework src="WatchConnectivity.framework"/>
+        <hook src="hooks/after_prepare/embed-watchos-app.js" type="after_prepare" />
+    </platform>
+
+</widget>

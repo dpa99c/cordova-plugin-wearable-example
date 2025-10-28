@@ -1,0 +1,666 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 52;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		DB45E1262EABD169007EA61E /* AppViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB45E1152EABD169007EA61E /* AppViewModel.swift */; };
+		DB45E1272EABD169007EA61E /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB45E1172EABD169007EA61E /* ContentView.swift */; };
+		DB45E1282EABD169007EA61E /* DisconnectedOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB45E1182EABD169007EA61E /* DisconnectedOverlay.swift */; };
+		DB45E1292EABD169007EA61E /* ErrorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB45E1192EABD169007EA61E /* ErrorView.swift */; };
+		DB45E12A2EABD169007EA61E /* JsonPointer.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB45E11A2EABD169007EA61E /* JsonPointer.swift */; };
+		DB45E12B2EABD169007EA61E /* Logger.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB45E11B2EABD169007EA61E /* Logger.swift */; };
+		DB45E12C2EABD169007EA61E /* MessageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB45E11C2EABD169007EA61E /* MessageView.swift */; };
+		DB45E12D2EABD169007EA61E /* ReceivedMessageAlert.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB45E11D2EABD169007EA61E /* ReceivedMessageAlert.swift */; };
+		DB45E12E2EABD169007EA61E /* StateModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB45E11E2EABD169007EA61E /* StateModels.swift */; };
+		DB45E12F2EABD169007EA61E /* StateStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB45E11F2EABD169007EA61E /* StateStore.swift */; };
+		DB45E1302EABD169007EA61E /* StateSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB45E1202EABD169007EA61E /* StateSync.swift */; };
+		DB45E1312EABD169007EA61E /* StateView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB45E1212EABD169007EA61E /* StateView.swift */; };
+		DB45E1322EABD169007EA61E /* StateViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB45E1222EABD169007EA61E /* StateViewModel.swift */; };
+		DB45E1332EABD169007EA61E /* WatchConnectClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB45E1232EABD169007EA61E /* WatchConnectClient.swift */; };
+		DB45E1342EABD169007EA61E /* Wearable_Plugin_watchOS_exampleApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB45E1242EABD169007EA61E /* Wearable_Plugin_watchOS_exampleApp.swift */; };
+		DB45E1352EABD169007EA61E /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = DB45E1162EABD169007EA61E /* Assets.xcassets */; };
+		DB45E1382EABD16D007EA61E /* Wearable_Plugin_watchOS_example_Watch_AppTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB45E1362EABD16D007EA61E /* Wearable_Plugin_watchOS_example_Watch_AppTests.swift */; };
+		DB45E13C2EABD171007EA61E /* Wearable_Plugin_watchOS_example_Watch_AppUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB45E1392EABD171007EA61E /* Wearable_Plugin_watchOS_example_Watch_AppUITests.swift */; };
+		DB45E13D2EABD171007EA61E /* Wearable_Plugin_watchOS_example_Watch_AppUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB45E13A2EABD171007EA61E /* Wearable_Plugin_watchOS_example_Watch_AppUITestsLaunchTests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		DBCDD8652E9CD46F007FAD81 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = DBCDD8492E9CD46D007FAD81 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = DBCDD8542E9CD46E007FAD81;
+			remoteInfo = "Wearable Plugin watchOS example Watch App";
+		};
+		DBCDD86F2E9CD46F007FAD81 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = DBCDD8492E9CD46D007FAD81 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = DBCDD8542E9CD46E007FAD81;
+			remoteInfo = "Wearable Plugin watchOS example Watch App";
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		DB45E1152EABD169007EA61E /* AppViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppViewModel.swift; sourceTree = "<group>"; };
+		DB45E1162EABD169007EA61E /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		DB45E1172EABD169007EA61E /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		DB45E1182EABD169007EA61E /* DisconnectedOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DisconnectedOverlay.swift; sourceTree = "<group>"; };
+		DB45E1192EABD169007EA61E /* ErrorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ErrorView.swift; sourceTree = "<group>"; };
+		DB45E11A2EABD169007EA61E /* JsonPointer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JsonPointer.swift; sourceTree = "<group>"; };
+		DB45E11B2EABD169007EA61E /* Logger.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Logger.swift; sourceTree = "<group>"; };
+		DB45E11C2EABD169007EA61E /* MessageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageView.swift; sourceTree = "<group>"; };
+		DB45E11D2EABD169007EA61E /* ReceivedMessageAlert.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReceivedMessageAlert.swift; sourceTree = "<group>"; };
+		DB45E11E2EABD169007EA61E /* StateModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StateModels.swift; sourceTree = "<group>"; };
+		DB45E11F2EABD169007EA61E /* StateStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StateStore.swift; sourceTree = "<group>"; };
+		DB45E1202EABD169007EA61E /* StateSync.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StateSync.swift; sourceTree = "<group>"; };
+		DB45E1212EABD169007EA61E /* StateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StateView.swift; sourceTree = "<group>"; };
+		DB45E1222EABD169007EA61E /* StateViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StateViewModel.swift; sourceTree = "<group>"; };
+		DB45E1232EABD169007EA61E /* WatchConnectClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchConnectClient.swift; sourceTree = "<group>"; };
+		DB45E1242EABD169007EA61E /* Wearable_Plugin_watchOS_exampleApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Wearable_Plugin_watchOS_exampleApp.swift; sourceTree = "<group>"; };
+		DB45E1362EABD16D007EA61E /* Wearable_Plugin_watchOS_example_Watch_AppTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Wearable_Plugin_watchOS_example_Watch_AppTests.swift; sourceTree = "<group>"; };
+		DB45E1392EABD171007EA61E /* Wearable_Plugin_watchOS_example_Watch_AppUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Wearable_Plugin_watchOS_example_Watch_AppUITests.swift; sourceTree = "<group>"; };
+		DB45E13A2EABD171007EA61E /* Wearable_Plugin_watchOS_example_Watch_AppUITestsLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Wearable_Plugin_watchOS_example_Watch_AppUITestsLaunchTests.swift; sourceTree = "<group>"; };
+		DBCDD8552E9CD46E007FAD81 /* Wearable Plugin watchOS example Watch App.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Wearable Plugin watchOS example Watch App.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		DBCDD8642E9CD46F007FAD81 /* Wearable Plugin watchOS example Watch AppTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "Wearable Plugin watchOS example Watch AppTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
+		DBCDD86E2E9CD46F007FAD81 /* Wearable Plugin watchOS example Watch AppUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "Wearable Plugin watchOS example Watch AppUITests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		DBCDD8522E9CD46E007FAD81 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DBCDD8612E9CD46F007FAD81 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DBCDD86B2E9CD46F007FAD81 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		DB45E1252EABD169007EA61E /* Wearable Plugin watchOS example Watch App */ = {
+			isa = PBXGroup;
+			children = (
+				DB45E1152EABD169007EA61E /* AppViewModel.swift */,
+				DB45E1162EABD169007EA61E /* Assets.xcassets */,
+				DB45E1172EABD169007EA61E /* ContentView.swift */,
+				DB45E1182EABD169007EA61E /* DisconnectedOverlay.swift */,
+				DB45E1192EABD169007EA61E /* ErrorView.swift */,
+				DB45E11A2EABD169007EA61E /* JsonPointer.swift */,
+				DB45E11B2EABD169007EA61E /* Logger.swift */,
+				DB45E11C2EABD169007EA61E /* MessageView.swift */,
+				DB45E11D2EABD169007EA61E /* ReceivedMessageAlert.swift */,
+				DB45E11E2EABD169007EA61E /* StateModels.swift */,
+				DB45E11F2EABD169007EA61E /* StateStore.swift */,
+				DB45E1202EABD169007EA61E /* StateSync.swift */,
+				DB45E1212EABD169007EA61E /* StateView.swift */,
+				DB45E1222EABD169007EA61E /* StateViewModel.swift */,
+				DB45E1232EABD169007EA61E /* WatchConnectClient.swift */,
+				DB45E1242EABD169007EA61E /* Wearable_Plugin_watchOS_exampleApp.swift */,
+			);
+			path = "Wearable Plugin watchOS example Watch App";
+			sourceTree = "<group>";
+		};
+		DB45E1372EABD16D007EA61E /* Wearable Plugin watchOS example Watch AppTests */ = {
+			isa = PBXGroup;
+			children = (
+				DB45E1362EABD16D007EA61E /* Wearable_Plugin_watchOS_example_Watch_AppTests.swift */,
+			);
+			path = "Wearable Plugin watchOS example Watch AppTests";
+			sourceTree = "<group>";
+		};
+		DB45E13B2EABD171007EA61E /* Wearable Plugin watchOS example Watch AppUITests */ = {
+			isa = PBXGroup;
+			children = (
+				DB45E1392EABD171007EA61E /* Wearable_Plugin_watchOS_example_Watch_AppUITests.swift */,
+				DB45E13A2EABD171007EA61E /* Wearable_Plugin_watchOS_example_Watch_AppUITestsLaunchTests.swift */,
+			);
+			path = "Wearable Plugin watchOS example Watch AppUITests";
+			sourceTree = "<group>";
+		};
+		DBCDD8482E9CD46D007FAD81 = {
+			isa = PBXGroup;
+			children = (
+				DB45E1252EABD169007EA61E /* Wearable Plugin watchOS example Watch App */,
+				DB45E1372EABD16D007EA61E /* Wearable Plugin watchOS example Watch AppTests */,
+				DB45E13B2EABD171007EA61E /* Wearable Plugin watchOS example Watch AppUITests */,
+				DBCDD8502E9CD46E007FAD81 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		DBCDD8502E9CD46E007FAD81 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				DBCDD8552E9CD46E007FAD81 /* Wearable Plugin watchOS example Watch App.app */,
+				DBCDD8642E9CD46F007FAD81 /* Wearable Plugin watchOS example Watch AppTests.xctest */,
+				DBCDD86E2E9CD46F007FAD81 /* Wearable Plugin watchOS example Watch AppUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		DBCDD8542E9CD46E007FAD81 /* Wearable Plugin watchOS example Watch App */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DBCDD8782E9CD46F007FAD81 /* Build configuration list for PBXNativeTarget "Wearable Plugin watchOS example Watch App" */;
+			buildPhases = (
+				DBCDD8512E9CD46E007FAD81 /* Sources */,
+				DBCDD8522E9CD46E007FAD81 /* Frameworks */,
+				DBCDD8532E9CD46E007FAD81 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "Wearable Plugin watchOS example Watch App";
+			packageProductDependencies = (
+			);
+			productName = "Wearable Plugin watchOS example Watch App";
+			productReference = DBCDD8552E9CD46E007FAD81 /* Wearable Plugin watchOS example Watch App.app */;
+			productType = "com.apple.product-type.application";
+		};
+		DBCDD8632E9CD46F007FAD81 /* Wearable Plugin watchOS example Watch AppTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DBCDD87F2E9CD46F007FAD81 /* Build configuration list for PBXNativeTarget "Wearable Plugin watchOS example Watch AppTests" */;
+			buildPhases = (
+				DBCDD8602E9CD46F007FAD81 /* Sources */,
+				DBCDD8612E9CD46F007FAD81 /* Frameworks */,
+				DBCDD8622E9CD46F007FAD81 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				DBCDD8662E9CD46F007FAD81 /* PBXTargetDependency */,
+			);
+			name = "Wearable Plugin watchOS example Watch AppTests";
+			packageProductDependencies = (
+			);
+			productName = "Wearable Plugin watchOS example Watch AppTests";
+			productReference = DBCDD8642E9CD46F007FAD81 /* Wearable Plugin watchOS example Watch AppTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		DBCDD86D2E9CD46F007FAD81 /* Wearable Plugin watchOS example Watch AppUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DBCDD8822E9CD46F007FAD81 /* Build configuration list for PBXNativeTarget "Wearable Plugin watchOS example Watch AppUITests" */;
+			buildPhases = (
+				DBCDD86A2E9CD46F007FAD81 /* Sources */,
+				DBCDD86B2E9CD46F007FAD81 /* Frameworks */,
+				DBCDD86C2E9CD46F007FAD81 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				DBCDD8702E9CD46F007FAD81 /* PBXTargetDependency */,
+			);
+			name = "Wearable Plugin watchOS example Watch AppUITests";
+			packageProductDependencies = (
+			);
+			productName = "Wearable Plugin watchOS example Watch AppUITests";
+			productReference = DBCDD86E2E9CD46F007FAD81 /* Wearable Plugin watchOS example Watch AppUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		DBCDD8492E9CD46D007FAD81 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2600;
+				LastUpgradeCheck = 2600;
+				TargetAttributes = {
+					DBCDD8542E9CD46E007FAD81 = {
+						CreatedOnToolsVersion = 26.0;
+					};
+					DBCDD8632E9CD46F007FAD81 = {
+						CreatedOnToolsVersion = 26.0;
+						TestTargetID = DBCDD8542E9CD46E007FAD81;
+					};
+					DBCDD86D2E9CD46F007FAD81 = {
+						CreatedOnToolsVersion = 26.0;
+						TestTargetID = DBCDD8542E9CD46E007FAD81;
+					};
+				};
+			};
+			buildConfigurationList = DBCDD84C2E9CD46D007FAD81 /* Build configuration list for PBXProject "Wearable Plugin watchOS example" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = DBCDD8482E9CD46D007FAD81;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = DBCDD8502E9CD46E007FAD81 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				DBCDD8542E9CD46E007FAD81 /* Wearable Plugin watchOS example Watch App */,
+				DBCDD8632E9CD46F007FAD81 /* Wearable Plugin watchOS example Watch AppTests */,
+				DBCDD86D2E9CD46F007FAD81 /* Wearable Plugin watchOS example Watch AppUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		DBCDD8532E9CD46E007FAD81 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DB45E1352EABD169007EA61E /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DBCDD8622E9CD46F007FAD81 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DBCDD86C2E9CD46F007FAD81 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		DBCDD8512E9CD46E007FAD81 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DB45E1262EABD169007EA61E /* AppViewModel.swift in Sources */,
+				DB45E1272EABD169007EA61E /* ContentView.swift in Sources */,
+				DB45E1282EABD169007EA61E /* DisconnectedOverlay.swift in Sources */,
+				DB45E1292EABD169007EA61E /* ErrorView.swift in Sources */,
+				DB45E12A2EABD169007EA61E /* JsonPointer.swift in Sources */,
+				DB45E12B2EABD169007EA61E /* Logger.swift in Sources */,
+				DB45E12C2EABD169007EA61E /* MessageView.swift in Sources */,
+				DB45E12D2EABD169007EA61E /* ReceivedMessageAlert.swift in Sources */,
+				DB45E12E2EABD169007EA61E /* StateModels.swift in Sources */,
+				DB45E12F2EABD169007EA61E /* StateStore.swift in Sources */,
+				DB45E1302EABD169007EA61E /* StateSync.swift in Sources */,
+				DB45E1312EABD169007EA61E /* StateView.swift in Sources */,
+				DB45E1322EABD169007EA61E /* StateViewModel.swift in Sources */,
+				DB45E1332EABD169007EA61E /* WatchConnectClient.swift in Sources */,
+				DB45E1342EABD169007EA61E /* Wearable_Plugin_watchOS_exampleApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DBCDD8602E9CD46F007FAD81 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DB45E1382EABD16D007EA61E /* Wearable_Plugin_watchOS_example_Watch_AppTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DBCDD86A2E9CD46F007FAD81 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DB45E13C2EABD171007EA61E /* Wearable_Plugin_watchOS_example_Watch_AppUITests.swift in Sources */,
+				DB45E13D2EABD171007EA61E /* Wearable_Plugin_watchOS_example_Watch_AppUITestsLaunchTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		DBCDD8662E9CD46F007FAD81 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = DBCDD8542E9CD46E007FAD81 /* Wearable Plugin watchOS example Watch App */;
+			targetProxy = DBCDD8652E9CD46F007FAD81 /* PBXContainerItemProxy */;
+		};
+		DBCDD8702E9CD46F007FAD81 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = DBCDD8542E9CD46E007FAD81 /* Wearable Plugin watchOS example Watch App */;
+			targetProxy = DBCDD86F2E9CD46F007FAD81 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		DBCDD8762E9CD46F007FAD81 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = 556F3DRHUD;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		DBCDD8772E9CD46F007FAD81 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = 556F3DRHUD;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		DBCDD8792E9CD46F007FAD81 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 556F3DRHUD;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Wearable Plugin watchOS example";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = uk.co.workingedge.cordova.plugin.wearable.example;
+				INFOPLIST_KEY_WKWatchOnly = NO;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = uk.co.workingedge.cordova.plugin.wearable.example.watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 26.0;
+			};
+			name = Debug;
+		};
+		DBCDD87A2E9CD46F007FAD81 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 556F3DRHUD;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Wearable Plugin watchOS example";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = uk.co.workingedge.cordova.plugin.wearable.example;
+				INFOPLIST_KEY_WKWatchOnly = NO;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = uk.co.workingedge.cordova.plugin.wearable.example.watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				VALIDATE_PRODUCT = YES;
+				WATCHOS_DEPLOYMENT_TARGET = 26.0;
+			};
+			name = Release;
+		};
+		DBCDD8802E9CD46F007FAD81 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 556F3DRHUD;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "uk.co.workingedge.cordova.plugin.wearable.example-Watch-AppTests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Wearable Plugin watchOS example Watch App.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Wearable Plugin watchOS example Watch App";
+				WATCHOS_DEPLOYMENT_TARGET = 26.0;
+			};
+			name = Debug;
+		};
+		DBCDD8812E9CD46F007FAD81 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 556F3DRHUD;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "uk.co.workingedge.cordova.plugin.wearable.example-Watch-AppTests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Wearable Plugin watchOS example Watch App.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Wearable Plugin watchOS example Watch App";
+				VALIDATE_PRODUCT = YES;
+				WATCHOS_DEPLOYMENT_TARGET = 26.0;
+			};
+			name = Release;
+		};
+		DBCDD8832E9CD46F007FAD81 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 556F3DRHUD;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "uk.co.workingedge.cordova.plugin.wearable.example-Watch-AppUITests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				TEST_TARGET_NAME = "Wearable Plugin watchOS example Watch App";
+				WATCHOS_DEPLOYMENT_TARGET = 26.0;
+			};
+			name = Debug;
+		};
+		DBCDD8842E9CD46F007FAD81 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 556F3DRHUD;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "uk.co.workingedge.cordova.plugin.wearable.example-Watch-AppUITests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				TEST_TARGET_NAME = "Wearable Plugin watchOS example Watch App";
+				VALIDATE_PRODUCT = YES;
+				WATCHOS_DEPLOYMENT_TARGET = 26.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		DBCDD84C2E9CD46D007FAD81 /* Build configuration list for PBXProject "Wearable Plugin watchOS example" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DBCDD8762E9CD46F007FAD81 /* Debug */,
+				DBCDD8772E9CD46F007FAD81 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		DBCDD8782E9CD46F007FAD81 /* Build configuration list for PBXNativeTarget "Wearable Plugin watchOS example Watch App" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DBCDD8792E9CD46F007FAD81 /* Debug */,
+				DBCDD87A2E9CD46F007FAD81 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		DBCDD87F2E9CD46F007FAD81 /* Build configuration list for PBXNativeTarget "Wearable Plugin watchOS example Watch AppTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DBCDD8802E9CD46F007FAD81 /* Debug */,
+				DBCDD8812E9CD46F007FAD81 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		DBCDD8822E9CD46F007FAD81 /* Build configuration list for PBXNativeTarget "Wearable Plugin watchOS example Watch AppUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DBCDD8832E9CD46F007FAD81 /* Debug */,
+				DBCDD8842E9CD46F007FAD81 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = DBCDD8492E9CD46D007FAD81 /* Project object */;
+}

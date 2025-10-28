@@ -1,0 +1,62 @@
+# Gradle
+.gradle/
+/**/build/
+build/
+
+# Gradle Wrapper jars
+gradle/wrapper/gradle-wrapper.jar
+
+# Local configuration file (sdk path, etc)
+local.properties
+
+# IntelliJ / Android Studio
+.idea/
+*.iml
+*.iws
+out/
+
+# Android specific
+captures/
+externalNativeBuild/
+.cxx/
+
+# Keystore files
+*.jks
+*.keystore
+
+# Misc
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# macOS
+.AppleDouble
+.LSOverride
+
+# Windows image file caches
+ehthumbs.db
+Icon?
+
+# Visual Studio Code
+.vscode/
+
+# NDK
+obj/
+
+# Kotlin/Gradle test runner
+.gradle-test-kit/
+
+# Node modules (if any tooling)
+node_modules/
+
+# Log files
+*.log
+
+# Environment files
+.env
+.env.*
+
+# Ignore generated APKs and intermediate files
+*.apk
+*.ap_ 
+*.aab

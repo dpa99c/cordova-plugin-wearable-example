@@ -1,0 +1,26 @@
+{
+  "name": "cordova-plugin-wearable-example",
+  "displayName": "cordova-plugin-wearable example",
+  "version": "1.0.0",
+  "description": "An example Apache Cordova app project to demonstrate usage of cordova-plugin-wearable",
+  "devDependencies": {
+    "cordova-android": "^14.0.1",
+    "cordova-ios": "^7.1.1",
+    "cordova-plugin-test-framework": "^1.1.6",
+    "cordova-plugin-wearable": "file:../",
+    "cordova-plugin-wearable-tests": "file:../../tests",
+    "fs-extra": "^11.3.2",
+    "xcode": "^3.0.1"
+  },
+  "cordova": {
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "plugins": {
+      "cordova-plugin-wearable": {},
+      "cordova-plugin-test-framework": {},
+      "cordova-plugin-wearable-tests": {}
+    }
+  }
+}
