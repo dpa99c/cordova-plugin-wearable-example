@@ -32,7 +32,9 @@ class StateSync(private val context: Context, private val store: StateStore) : D
     fun start() {
         try { com.google.android.gms.wearable.Wearable.getDataClient(context).addListener(this) } catch (e: Exception) { Log.w(TAG, "Failed to add DataClient listener", e) }
         bootstrapExistingDataItems()
+        // Bi-directional handshake: publish our snapshot and request peer's snapshot
         try { sendSnapshot() } catch (e: Exception) { Log.w(TAG, "Failed to send initial snapshot", e) }
+        try { requestPeerSnapshot() } catch (e: Exception) { Log.w(TAG, "Failed to request peer snapshot", e) }
     }
 
     fun stop() {
@@ -148,6 +150,12 @@ class StateSync(private val context: Context, private val store: StateStore) : D
                     }
                     if (fromReplica.isNotEmpty()) store.gcAcknowledgedTombstones(fromReplica)
                 }
+                path.contains("/request/") -> {
+                    val type = payload.optString(StateSyncSpec.JsonKeys.TYPE, "")
+                    if (type == StateSyncSpec.JsonKeys.REQUEST_SNAPSHOT) {
+                        handleSnapshotRequest()
+                    }
+                }
             }
         } catch (e: Exception) {
             Log.w(TAG, "handleDataItem error", e)
@@ -226,5 +234,29 @@ class StateSync(private val context: Context, private val store: StateStore) : D
         }
     }
 
-    // sendAck is no longer used; flushAcks batches and sends acknowledgements
+    private fun requestPeerSnapshot() {
+        try {
+            val payload = JSONObject()
+            payload.put(StateSyncSpec.JsonKeys.TYPE, StateSyncSpec.JsonKeys.REQUEST_SNAPSHOT)
+            payload.put(StateSyncSpec.JsonKeys.FROM_REPLICA, store.getReplicaId())
+            val path = basePath() + "/request/" + UUID.randomUUID().toString()
+            putDataItem(path, payload)
+            Log.d(TAG, "Requested peer snapshot")
+        } catch (e: Exception) {
+            Log.w(TAG, "Failed to request peer snapshot", e)
+        }
+    }
+
+    fun requestSnapshot() {
+        requestPeerSnapshot()
+    }
+
+    private fun handleSnapshotRequest() {
+        try {
+            Log.d(TAG, "Received snapshot request, sending snapshot")
+            sendSnapshot()
+        } catch (e: Exception) {
+            Log.w(TAG, "Failed to handle snapshot request", e)
+        }
+    }
 }

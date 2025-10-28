@@ -1,0 +1,28 @@
+{
+  "name": "cordova-plugin-wearable-example",
+  "version": "1.0.0",
+  "description": "An example Apache Cordova app project to demonstrate usage of cordova-plugin-wearable",
+  "type": "module",
+  "keywords": [
+    "capacitor",
+    "mobile"
+  ],
+  "scripts": {
+    "start": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.4.4",
+    "@capacitor/camera": "latest",
+    "@capacitor/core": "latest",
+    "@capacitor/ios": "^7.4.4",
+    "@capacitor/splash-screen": "latest",
+    "cordova-plugin-wearable": "file:../../cordova-plugin-wearable",
+    "jquery": "^3.7.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "latest",
+    "vite": "^5.4.2"
+  }
+}

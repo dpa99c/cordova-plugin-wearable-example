@@ -2,7 +2,90 @@
 
 This directory contains a complete Cordova/PhoneGap example application demonstrating the `cordova-plugin-wearable` plugin. The app shows how to communicate with companion watch apps on both Wear OS (Android) and watchOS (iOS) using a unified JavaScript API.
 
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents** 
+
+- [Overview](#overview)
+  - [Quick links](#quick-links)
+- [Quick Summary](#quick-summary)
+- [Prerequisites](#prerequisites)
+  - [General Requirements](#general-requirements)
+  - [Android/Wear OS Requirements](#androidwear-os-requirements)
+  - [iOS/watchOS Requirements](#ioswatchos-requirements)
+- [Installation & Setup](#installation--setup)
+  - [1. Clone the Repository](#1-clone-the-repository)
+  - [2. Install Dependencies](#2-install-dependencies)
+  - [3. Add Platforms](#3-add-platforms)
+    - [Android](#android)
+    - [iOS](#ios)
+    - [Both Platforms](#both-platforms)
+- [Building the Example App](#building-the-example-app)
+  - [Android](#android-1)
+  - [iOS](#ios-1)
+  - [Build Both Platforms](#build-both-platforms)
+- [Running the Example App](#running-the-example-app)
+  - [Android/Wear OS](#androidwear-os)
+    - [Run on Emulator](#run-on-emulator)
+    - [Run on Physical Device](#run-on-physical-device)
+    - [Manual Installation](#manual-installation)
+  - [iOS/watchOS](#ioswatchos)
+    - [Run on Simulator](#run-on-simulator)
+    - [Run on Physical Device](#run-on-physical-device-1)
+- [Setting Up Watch Apps](#setting-up-watch-apps)
+  - [Wear OS Watch App](#wear-os-watch-app)
+  - [watchOS Watch App](#watchos-watch-app)
+- [Using the Example App](#using-the-example-app)
+  - [UI Components](#ui-components)
+    - [Connection Controls](#connection-controls)
+    - [State Sync Buttons](#state-sync-buttons)
+    - [Message Button](#message-button)
+    - [Log Display](#log-display)
+  - [Testing Workflow](#testing-workflow)
+    - [Android/Wear OS](#androidwear-os-1)
+    - [iOS/watchOS](#ioswatchos-1)
+  - [Expected Behavior](#expected-behavior)
+- [Plugin Configuration](#plugin-configuration)
+  - [Configuration Options](#configuration-options)
+- [Project Structure](#project-structure)
+- [Rebuilding Platforms](#rebuilding-platforms)
+  - [Android](#android-2)
+  - [iOS](#ios-2)
+- [Running Tasks](#running-tasks)
+  - [Available Tasks](#available-tasks)
+  - [Using npm Scripts](#using-npm-scripts)
+  - [Using VS Code Tasks](#using-vs-code-tasks)
+- [Debugging](#debugging)
+  - [Android Debug Logging](#android-debug-logging)
+  - [iOS Debug Logging](#ios-debug-logging)
+  - [Common Issues](#common-issues)
+    - [Android: "No paired WearOS device found"](#android-no-paired-wearos-device-found)
+    - [Android: "Not connected to a WearOS device with watch app installed"](#android-not-connected-to-a-wearos-device-with-watch-app-installed)
+    - [iOS: watchOS app doesn't appear on watch](#ios-watchos-app-doesnt-appear-on-watch)
+    - [iOS: State not syncing](#ios-state-not-syncing)
+    - [Messages show as alerts when they shouldn't](#messages-show-as-alerts-when-they-shouldnt)
+- [Bundle ID and App Identification](#bundle-id-and-app-identification)
+- [Advanced Topics](#advanced-topics)
+  - [Custom Message Handling](#custom-message-handling)
+  - [State Sync API](#state-sync-api)
+  - [Plugin Events](#plugin-events)
+  - [Background Execution](#background-execution)
+- [Troubleshooting](#troubleshooting)
+  - [Build Errors](#build-errors)
+  - [Plugin Not Found](#plugin-not-found)
+  - [Hook Script Errors (iOS)](#hook-script-errors-ios)
+- [Additional Resources](#additional-resources)
+- [License](#license)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ## Overview
+
+### Quick links
+
+- **Automated tests**: Use the VS Code tasks (`test-plugin-android`, `test-plugin-ios`, `test-plugin-both`) or npm scripts (`npm run test:android`, `npm run test:ios`, `npm run test:both`) to execute the cordova-paramedic suite bundled with this project.
+- **Manual test harness**: Install `cordova-plugin-test-framework` and the plugin tests (`../../tests`) then set `<content src="cdvtests/index.html" />` to launch the interactive UI.
+- **Platform refresh**: Any edits to `src/android`, `src/ios`, or watch companion sources require re-running `cordova platform rm <platform> --nosave && cordova platform add <platform>` before rebuilding so the latest plugin files copy into `platforms/`.
 
 The example app provides:
 
@@ -63,8 +146,8 @@ The app demonstrates both callback-style and Promise-based API usage, making it 
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/dpa99c/cordova-plugin-wearable.git
-cd cordova-plugin-wearable/example/cordova-app
+git clone https://github.com/dpa99c/cordova-plugin-wearable-example.git
+cd cordova-plugin-wearable-example/cordova-app
 ```
 
 ### 2. Install Dependencies
@@ -182,7 +265,7 @@ Then select an iPhone simulator and press `Cmd+R`.
 
 iOS requires code signing for physical device deployment. Options:
 
-1. **Xcode** (recommended):
+1. **Xcode**:
    - Open `platforms/ios/Wearable Plugin example.xcworkspace` in Xcode
    - Select your development team in the project settings → Signing & Capabilities
    - Connect your iPhone via USB
@@ -365,7 +448,7 @@ cordova platform add android
 cordova build android
 ```
 
-Or use the VS Code task `rebuild-android-platform`.
+Or use npm: `npm run platform:rebuild:android`
 
 ### iOS
 
@@ -375,25 +458,55 @@ cordova platform add ios
 cordova prepare ios
 ```
 
-Or use the VS Code task `rebuild-ios-platform`.
+Or use npm: `npm run platform:rebuild:ios`
 
 **Important**: Always use `--nosave` flag to avoid modifying `package.json` when removing platforms temporarily.
 
-## VS Code Tasks
+## Running Tasks
 
-The repository includes `.vscode/tasks.json` with predefined tasks:
+The repository includes both npm scripts and VS Code tasks for common development operations. You can use either method:
 
-- **`cordova-prepare`**: Run `cordova prepare` to update www assets
-- **`rebuild-android-platform`**: Remove and re-add Android platform, then build
-- **`rebuild-ios-platform`**: Remove and re-add iOS platform, then build (includes xcodebuild verification)
-- **`rebuild-both-platforms`**: Sequential rebuild of both platforms
-- **`readd-android-platform`**: Remove and re-add Android platform without building
-- **`readd-ios-platform`**: Remove and re-add iOS platform without building
+### Available Tasks
+
+**Build and platform management:**
+- `prepare` / `cordova-prepare`: Run `cordova prepare` to update www assets
+- `platform:readd:android` / `readd-android-platform`: Remove and re-add Android platform
+- `platform:rebuild:android` / `rebuild-android-platform`: Rebuild Android platform completely
+- `platform:readd:ios` / `readd-ios-platform`: Remove and re-add iOS platform
+- `platform:rebuild:ios` / `rebuild-ios-platform`: Rebuild iOS platform completely
+- `platform:readd:both` / `readd-both-platforms`: Re-add both platforms sequentially
+- `platform:rebuild:both` / `rebuild-both-platforms`: Rebuild both platforms sequentially
+
+**Watch app builds:**
+- `build:wearos` / `build-wearos-app`: Build Wear OS watch app
+- `build:watchos` / `build-watchos-app`: Build watchOS watch app
+- `build:watchos:clean` / `build-watchos-app-clean`: Clean build watchOS watch app
+
+**Testing:**
+- `test:wearos` / `test-wearos-app`: Run Wear OS unit tests
+- `test:watchos` / `test-watchos-app`: Run watchOS unit tests
+- `test:install-plugins` / `install-test-plugins`: Install test framework plugins
+- `test:manual:android` / `test-plugin-android-manual`: Run manual tests on Android
+- `test:manual:ios` / `test-plugin-ios-manual`: Run manual tests on iOS
+
+### Using npm Scripts
+
+```bash
+# Examples:
+npm run prepare
+npm run platform:rebuild:android
+npm run build:wearos
+npm run test:wearos
+```
+
+### Using VS Code Tasks
 
 Run tasks via:
-- VS Code Command Palette: `Tasks: Run Task`
+- Command Palette: `Cmd+Shift+P` / `Ctrl+Shift+P` > `Tasks: Run Task`
 - Terminal menu: `Terminal > Run Task...`
-- Keyboard shortcut: `Cmd+Shift+B` (macOS) / `Ctrl+Shift+B` (Windows/Linux)
+- Keyboard shortcut: `Cmd+Shift+B` / `Ctrl+Shift+B` (macOS / Windows/Linux)
+
+Then select from the task list (e.g., `rebuild-android-platform`, `build-wearos-app`, etc.)
 
 ## Debugging
 
@@ -500,30 +613,6 @@ See `www/js/index.js` for examples of:
 
 - **Android**: Uses a foreground service to keep the message listener active when the app is backgrounded
 - **iOS**: State sync via applicationContext works when backgrounded; live messaging requires app to be in foreground or use `transferUserInfo` for delayed delivery
-
-## Testing Checklist
-
-Before submitting changes or bug reports, verify:
-
-- [ ] Both Android and iOS platforms build successfully
-- [ ] Watch apps install on paired devices
-- [ ] "Connect" button starts connectivity
-- [ ] Logs show "Connectivity started" and "Connection state: connected"
-- [ ] Alpha/Beta buttons sync in both directions (phone→watch and watch→phone)
-- [ ] Send Message button triggers alert on watch
-- [ ] Watch's Send button triggers alert on phone
-- [ ] State persists across app restarts
-- [ ] Background behavior works (Android service persists, iOS state sync works)
-
-## Contributing
-
-Contributions are welcome! When modifying the example app:
-
-1. Keep changes minimal and focused
-2. Test on both Android and iOS platforms
-3. Verify watch apps still work after changes
-4. Update this README if you add new features or change configuration
-5. Follow the existing code style (jQuery for DOM, async/await for Promises)
 
 ## Troubleshooting
 

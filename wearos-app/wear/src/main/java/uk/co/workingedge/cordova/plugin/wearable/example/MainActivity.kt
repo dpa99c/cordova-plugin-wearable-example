@@ -65,11 +65,14 @@ class MainActivity : ComponentActivity() {
 
     override fun onResume() {
         super.onResume()
-        Log.i(TAG, "onResume - requesting immediate state snapshot")
+        Log.i(TAG, "onResume - bi-directional state sync")
         try {
+            // Send our snapshot to peer
             wearableClient?.sendSnapshot()
+            // Request peer's snapshot
+            wearableClient?.requestSnapshot()
         } catch (e: Exception) {
-            Log.w(TAG, "Failed to request state snapshot on resume: ${e.message}")
+            Log.w(TAG, "Failed to sync state on resume: ${e.message}")
         }
     }
 }

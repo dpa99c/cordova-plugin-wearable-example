@@ -1,0 +1,230 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "cordova-prepare",
+            "type": "npm",
+            "script": "prepare",
+            "path": "cordova-app/",
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "new"
+            },
+            "group": {
+                "kind": "build",
+                "isDefault": false
+            }
+        },
+        {
+            "label": "readd-android-platform",
+            "type": "npm",
+            "script": "platform:readd:android",
+            "path": "cordova-app/",
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "new"
+            },
+            "group": {
+                "kind": "build",
+                "isDefault": false
+            }
+        },
+        {
+            "label": "rebuild-android-platform",
+            "type": "npm",
+            "script": "platform:rebuild:android",
+            "path": "cordova-app/",
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "new"
+            },
+            "group": {
+                "kind": "build",
+                "isDefault": false
+            }
+        },
+        {
+            "label": "readd-ios-platform",
+            "type": "npm",
+            "script": "platform:readd:ios",
+            "path": "cordova-app/",
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "new"
+            },
+            "group": {
+                "kind": "build",
+                "isDefault": false
+            }
+        },
+        {
+            "label": "rebuild-ios-platform",
+            "type": "npm",
+            "script": "platform:rebuild:ios",
+            "path": "cordova-app/",
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "new"
+            },
+            "group": {
+                "kind": "build",
+                "isDefault": false
+            }
+        },
+        {
+            "label": "readd-both-platforms",
+            "type": "npm",
+            "script": "platform:readd:both",
+            "path": "cordova-app/",
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "new"
+            },
+            "group": {
+                "kind": "build",
+                "isDefault": false
+            }
+        },
+        {
+            "label": "rebuild-both-platforms",
+            "type": "npm",
+            "script": "platform:rebuild:both",
+            "path": "cordova-app/",
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "new"
+            },
+            "group": {
+                "kind": "build",
+                "isDefault": false
+            }
+        },
+        {
+            "label": "build-wearos-app",
+            "type": "npm",
+            "script": "build:wearos",
+            "path": "cordova-app/",
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "new"
+            },
+            "group": {
+                "kind": "build",
+                "isDefault": false
+            }
+        },
+        {
+            "label": "build-watchos-app",
+            "type": "npm",
+            "script": "build:watchos",
+            "path": "cordova-app/",
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "new"
+            },
+            "group": {
+                "kind": "build",
+                "isDefault": false
+            }
+        },
+        {
+            "label": "build-watchos-app-clean",
+            "type": "npm",
+            "script": "build:watchos:clean",
+            "path": "cordova-app/",
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "new"
+            },
+            "group": {
+                "kind": "build",
+                "isDefault": false
+            }
+        },
+        {
+            "label": "test-watchos-app",
+            "type": "npm",
+            "script": "test:watchos",
+            "path": "cordova-app/",
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "new"
+            },
+            "group": {
+                "kind": "test",
+                "isDefault": false
+            }
+        },
+        {
+            "label": "test-wearos-app",
+            "type": "npm",
+            "script": "test:wearos",
+            "path": "cordova-app/",
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "new"
+            },
+            "group": {
+                "kind": "test",
+                "isDefault": false
+            }
+        },
+        {
+            "label": "install-test-plugins",
+            "type": "npm",
+            "script": "test:install-plugins",
+            "path": "cordova-app/",
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "new"
+            },
+            "group": {
+                "kind": "build",
+                "isDefault": false
+            }
+        },
+        {
+            "label": "test-plugin-android-manual",
+            "type": "npm",
+            "script": "test:manual:android",
+            "path": "cordova-app/",
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "new"
+            },
+            "group": {
+                "kind": "test",
+                "isDefault": false
+            }
+        },
+        {
+            "label": "test-plugin-ios-manual",
+            "type": "npm",
+            "script": "test:manual:ios",
+            "path": "cordova-app/",
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "new"
+            },
+            "group": {
+                "kind": "test",
+                "isDefault": false
+            }
+        }
+    ]
+}

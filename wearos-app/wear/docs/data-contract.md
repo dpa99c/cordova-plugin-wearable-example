@@ -1,7 +1,7 @@
 # cordova-plugin-wearable example data contract
 
 This document describes the simple, intentionally small message contract used by the example Cordova mobile app
-(`example/cordova-app/www/js/index.js`) and the Wear OS companion (`RealWearableClient.kt`). It documents the
+(`cordova-app/www/js/index.js`) and the Wear OS companion (`RealWearableClient.kt`). It documents the
 capability and path used to discover and exchange messages, the expected payload shape and examples, and notes on
 how the plugin and wear client treat DataItems vs Messages.
 
@@ -55,7 +55,7 @@ Notes and recommendations
   text-focused contract.
 
 Compatibility checklist
-- Cordova example JS (`example/cordova-app/www/js/index.js`): sends/receives `{ message: string }` on path `/data`.
+- Cordova example JS (`cordova-app/www/js/index.js`): sends/receives `{ message: string }` on path `/data`.
 - Wear client (`RealWearableClient.kt`): listens on path `/data`, capability `cordova_wearable_wearos`, extracts the
   `message` string from either JSON payload or plain text.
 

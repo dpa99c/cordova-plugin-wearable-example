@@ -27,8 +27,11 @@ final class StateViewModel: ObservableObject {
             .receive(on: DispatchQueue.main)
             .sink { [weak self] _ in
                 guard let self = self else { return }
-                Logger.debug("StateViewModel received AppResumed - sending snapshot")
+                Logger.debug("StateViewModel received AppResumed - bi-directional sync")
+                // Send our snapshot to peer
                 self.sync.sendSnapshot()
+                // Request peer's snapshot
+                self.sync.requestSnapshot()
             }
             .store(in: &cancellables)
 

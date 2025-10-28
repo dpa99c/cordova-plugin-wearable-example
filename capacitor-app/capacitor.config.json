@@ -1,0 +1,10 @@
+{
+  "appId": "uk.co.workingedge.cordova.plugin.wearable.example",
+  "appName": "Wearable Plugin example",
+  "webDir": "dist",
+  "plugins": {
+    "SplashScreen": {
+      "launchAutoHide": false
+    }
+  }
+}

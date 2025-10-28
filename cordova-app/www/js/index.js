@@ -1,18 +1,27 @@
+const CAPABILITY_WEAR_OS = "cordova_wearable_wearos";
+const PATH_MESSAGES = "/data";
+const NOTIFICATION_TITLE = "Wearable example";
+const NOTIFICATION_TEXT = "Listening for watch messages";
+const STATE_KEYS = Object.freeze({ alpha: "alpha", beta: "beta" });
+const EVENT_NAMES = Object.freeze({
+    paired: "isPairedChanged",
+    connected: "isConnectedChanged",
+    reachability: "sessionReachabilityDidChange",
+    stateChanged: "stateChanged"
+});
+const ERROR_MESSAGES = Object.freeze({
+    notSupported: "Wearable API not supported on this device",
+    notPaired: "No paired WearOS device found",
+    notConnected: "Not connected to a WearOS device with watch app installed"
+});
+const PHONE_MESSAGE_TEXT = "message from phone app";
+
 var pluginConfig = {
     enableLogging: true,
-
-    // Android only:
-
-    // These must match the watch app's expected capability and path.
-    // Capability is used by the Cordova plugin to find paired devices that expose the watch app.
-    capability: "cordova_wearable_wearos",
-
-    // PATH is the message path the watch app listens on (watch side filters messages on "/data").
-    path: "/data",
-
-    // The notification is required on Android to keep the communication service running in the background.
-    notificationTitle: 'Wearable example',
-    notificationText: 'Listening for watch messages'
+    capability: CAPABILITY_WEAR_OS,
+    path: PATH_MESSAGES,
+    notificationTitle: NOTIFICATION_TITLE,
+    notificationText: NOTIFICATION_TEXT
 };
 
 var configured = false;
@@ -44,7 +53,7 @@ async function onDeviceReady() {
     try {
         const isSupportedResult = await Wearable.isSupported();
         if(!isSupportedResult.isSupported){
-            throw "Wearable API not supported on this device";
+            throw ERROR_MESSAGES.notSupported;
         }
 
         // Configure plugin one-time with minimal impact
@@ -75,12 +84,12 @@ async function onDeviceReady() {
 
 function onPluginEvent(evt){
     try {
-        if (evt && evt.event === 'isPairedChanged') {
+        if (evt && evt.event === EVENT_NAMES.paired) {
             prependToWatchLog('Pairing state: ' + (evt.value ? 'paired' : 'not paired'), evt.value ? 'info' : 'error');
-        } else if (evt && evt.event === 'isConnectedChanged') {
+        } else if (evt && evt.event === EVENT_NAMES.connected) {
             previousConnectivityState = evt.value;
             prependToWatchLog('Connection state: ' + (evt.value ? 'connected' : 'not connected'), evt.value ? 'info' : 'error');
-        } else if (evt && evt.event === 'sessionReachabilityDidChange') {
+        } else if (evt && evt.event === EVENT_NAMES.reachability) {
             prependToWatchLog('Reachability changed: ' + JSON.stringify({ isReachable: evt.isReachable, nodes: evt.nodes }));
         }
     } catch (e) {
@@ -136,11 +145,11 @@ async function onPressAlpha(e){
     const isSelected = $button.hasClass("selected");
     // Use StateSync API so watch and phone stay in sync
     try {
-        await Wearable.setState("alpha", isSelected);
+        await Wearable.setState(STATE_KEYS.alpha, isSelected);
         prependToWatchLog('Set UI button state alpha=' + isSelected);
     } catch (err) {
         // Fallback to message send if state API not available
-        await sendSelectionState("alpha", isSelected);
+        await sendSelectionState(STATE_KEYS.alpha, isSelected);
     }
 }
 
@@ -149,16 +158,16 @@ async function onPressBeta(e){
     $button.toggleClass("selected");
     const isSelected = $button.hasClass("selected");
     try {
-        await Wearable.setState("beta", isSelected);
+        await Wearable.setState(STATE_KEYS.beta, isSelected);
         prependToWatchLog('Set UI button state beta=' + isSelected);
     } catch (err) {
-        await sendSelectionState("beta", isSelected);
+        await sendSelectionState(STATE_KEYS.beta, isSelected);
     }
 }
 
 async function onPressMessage(e){
     // Send a simple phone-originated message to the watch
-    const payload = { message: "message from phone app" };
+    const payload = { message: PHONE_MESSAGE_TEXT };
     try {
         await Wearable.sendMessageToWatch(payload);
         prependToWatchLog('Sent message to watch: ' + JSON.stringify(payload));
@@ -173,14 +182,14 @@ async function onPressMessage(e){
 function onReceiveState(stateEvent){
     try {
         prependToWatchLog('State update received: ' + JSON.stringify(stateEvent));
-        if (stateEvent && typeof stateEvent === 'object' && stateEvent.event === 'stateChanged' && stateEvent.state) {
+        if (stateEvent && typeof stateEvent === 'object' && stateEvent.event === EVENT_NAMES.stateChanged && stateEvent.state) {
             const state = stateEvent.state;
-            if (state.alpha !== undefined) {
-                const alphaBool = !!state.alpha;
+            if (state[STATE_KEYS.alpha] !== undefined) {
+                const alphaBool = !!state[STATE_KEYS.alpha];
                 if (alphaBool) $('#alpha').addClass('selected'); else $('#alpha').removeClass('selected');
             }
-            if (state.beta !== undefined) {
-                const betaBool = !!state.beta;
+            if (state[STATE_KEYS.beta] !== undefined) {
+                const betaBool = !!state[STATE_KEYS.beta];
                 if (betaBool) $('#beta').addClass('selected'); else $('#beta').removeClass('selected');
             }
         }else{
@@ -197,16 +206,19 @@ function onReceiveState(stateEvent){
 * Our example watch app expects a message with key "message" and a string value
 */
 async function sendSelectionState(selection, state){
-    if(!await Wearable.isSupported()){
-        prependToWatchLog('Wearable API not supported on this device', 'error');
+    const supportedResult = await Wearable.isSupported();
+    if(!supportedResult || supportedResult.isSupported !== true){
+        prependToWatchLog(ERROR_MESSAGES.notSupported, 'error');
         return;
     }
-    if(!await Wearable.isPaired()){
-        prependToWatchLog('No paired WearOS device found', 'error');
+    const pairedResult = await Wearable.isPaired();
+    if(!pairedResult || pairedResult.isPaired !== true){
+        prependToWatchLog(ERROR_MESSAGES.notPaired, 'error');
         return;
     }
-    if(!await Wearable.isConnected()){
-        prependToWatchLog('Not connected to a WearOS device with watch app installed', 'error');
+    const connectedResult = await Wearable.isConnected();
+    if(!connectedResult || connectedResult.isConnected !== true){
+        prependToWatchLog(ERROR_MESSAGES.notConnected, 'error');
         return;
     }
 

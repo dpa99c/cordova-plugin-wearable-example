@@ -1,10 +1,45 @@
-# cordova-plugin-wearable — watchOS companion (example)
+cordova-plugin-wearable — watchOS companion (example)
+=====================================================
 
 This `Wearable Plugin watchOS example Watch App` target contains the watchOS companion/demo app for the `cordova-plugin-wearable` example mobile app. It demonstrates a minimal watchOS client that can exchange small messages with the Cordova mobile example over WatchConnectivity framework.
 
 The Swift code in this target contains a small wearable client (`WatchConnectClient`) used by the example to demonstrate messaging and state sync semantics.
 
-Quick summary
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**
+
+- [Quick summary](#quick-summary)
+- [Quick links](#quick-links)
+- [Contract with the mobile example](#contract-with-the-mobile-example)
+  - [Message contract](#message-contract)
+  - [State sync contract](#state-sync-contract)
+- [Prerequisites (developer)](#prerequisites-developer)
+- [Build & install](#build--install)
+- [Run / debug](#run--debug)
+- [Tests](#tests)
+- [Notes for plugin developers](#notes-for-plugin-developers)
+- [Runtime behaviors](#runtime-behaviors)
+  - [UI Screens](#ui-screens)
+  - [Connectivity Indicator](#connectivity-indicator)
+  - [Received Message Dialog](#received-message-dialog)
+  - [Connectivity Polling](#connectivity-polling)
+  - [Heartbeat Mechanism](#heartbeat-mechanism)
+  - [State Synchronization](#state-synchronization)
+- [UI tests](#ui-tests)
+- [Architecture](#architecture)
+  - [Key Components](#key-components)
+  - [Data Flow](#data-flow)
+- [Debugging](#debugging)
+  - [Logging](#logging)
+  - [Common Issues](#common-issues)
+  - [Useful Log Filters](#useful-log-filters)
+  - [Simulator vs. Physical Device](#simulator-vs-physical-device)
+  - [Known Limitations](#known-limitations)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
+# Quick summary
 
 - Target: `Wearable Plugin watchOS example Watch App`
 - Application ID: `uk.co.workingedge.cordova.plugin.wearable.example.watchkitapp` (matches companion app bundle ID pattern)
@@ -14,7 +49,13 @@ Quick summary
 - Build system: Xcode / xcodebuild
 - UI Framework: SwiftUI
 
-Contract with the mobile example
+# Quick links
+
+- **Shared constants**: Ensure message path (`/data`), heartbeat keys (`heartbeat`), and state keys (`alpha`, `beta`) stay aligned with the Cordova/Capacitor samples and the Wear OS companion.
+- **Embed workflow**: After `xcodebuild`/Xcode builds, rerun `cordova prepare ios` in the Cordova sample so the hook re-embeds the updated watch app bundle.
+- **Automation**: Run `xcodebuild test -scheme "Wearable Plugin watchOS example Watch App" ...` prior to executing iOS paramedic runs so watch connectivity is exercised and simulator caches are warm.
+
+# Contract with the mobile example
 
 This companion is intentionally minimal to keep the example focused. The mobile example and the watchOS companion use the following runtime contract:
 
@@ -24,13 +65,15 @@ This companion is intentionally minimal to keep the example focused. The mobile 
 - State sync: applicationContext-based Last-Writer-Wins (LWW) CRDT with per-path versioning
 - Heartbeat mechanism: 1-second timer sending `{ "heartbeat": "watch" }` payload, expects `{ "heartbeat": "phone" }` responses
 
-Message contract:
+## Message contract
+
 - Watch→Phone: Messages sent via `WCSession.sendMessage(_:replyHandler:errorHandler:)` when reachable, otherwise `transferUserInfo(_:)`
 - Phone→Watch: Messages received via `session(_:didReceiveMessage:)`, `session(_:didReceiveUserInfo:)`, and applicationContext updates
 - Heartbeat filtering: Internal heartbeat messages (`{ "heartbeat": "..." }`) are filtered out and not shown in UI
 - User messages: Only messages with `type: "message"` or plain text payloads are displayed in the received message dialog
 
-State sync contract:
+## State sync contract
+
 - Mechanism: WCSession applicationContext (single dictionary shared between phone and watch)
 - Paths: `/alpha` and `/beta` for toggle button states
 - Values: Boolean (`true`/`false`)
@@ -40,19 +83,19 @@ State sync contract:
 - Operations: Three operation types: `set` (update value), `del` (tombstone/delete), `ack` (acknowledge receipt)
 - Snapshots: Full state snapshots sent periodically or on request to ensure convergence
 
-Prerequisites (developer)
+# Prerequisites (developer)
 
 - macOS with Xcode 15 or later
 - watchOS SDK (watchOS 9.0+)
 - Apple Watch simulator or physical device for testing
 - Paired iPhone (physical device testing requires paired iPhone running the Cordova example app)
 
-Build & install
+# Build & install
 
 From the repository root (command line):
 
 ```bash
-cd example/watchos-app/Wearable\ Plugin\ watchOS\ example/
+cd cordova-plugin-wearable-example/watchos-app/Wearable\ Plugin\ watchOS\ example/
 xcodebuild -scheme "Wearable Plugin watchOS example Watch App" -configuration Debug -destination 'generic/platform=watchOS' build
 ```
 
@@ -65,13 +108,13 @@ xcodebuild -scheme "Wearable Plugin watchOS example Watch App" -configuration De
 Open the project in Xcode for the easiest debug flow:
 
 ```bash
-cd example/watchos-app/Wearable\ Plugin\ watchOS\ example/
+cd cordova-plugin-wearable-example/watchos-app/Wearable\ Plugin\ watchOS\ example/
 open Wearable\ Plugin\ watchOS\ example.xcodeproj
 ```
 
 Then select the watch target scheme and run on a watchOS simulator or device.
 
-Run / debug
+# Run / debug
 
 - Use Xcode with a watchOS simulator or a paired physical Apple Watch
 - Select the `Wearable Plugin watchOS example Watch App` scheme
@@ -84,18 +127,18 @@ For physical device testing:
 - Then install and run the watchOS app on the paired watch
 - Both apps must be running for live messaging; state sync works even when backgrounded
 
-Tests
+# Tests
 
 Run unit tests with:
 
 ```bash
-cd example/watchos-app/Wearable\ Plugin\ watchOS\ example/
+cd cordova-plugin-wearable-example/watchos-app/Wearable\ Plugin\ watchOS\ example/
 xcodebuild test -scheme "Wearable Plugin watchOS example Watch App" -destination 'platform=watchOS Simulator,name=Apple Watch Series 10 (46mm)'
 ```
 
 Or run tests in Xcode by pressing `Cmd+U`.
 
-Developer tasks & common commands
+## Developer tasks & common commands
 
 - Clean and rebuild:
 
@@ -115,17 +158,16 @@ xcodebuild -scheme "Wearable Plugin watchOS example Watch App" -configuration Re
 xcodebuild test -scheme "Wearable Plugin watchOS example Watch App" -destination 'platform=watchOS Simulator,name=Apple Watch Series 10 (46mm)'
 ```
 
-Notes for plugin developers
+# Notes for plugin developers
 
-- The watchOS app is embedded into the Cordova iOS platform via a Cordova hook (`example/cordova-app/hooks/after_prepare/embed-watchos-app.js`). This hook copies the built watchOS app bundle into the iOS app's Watch folder during the `cordova prepare ios` step.
+- The watchOS app is embedded into the Cordova iOS platform via a Cordova hook (`cordova-plugin-wearable-example/cordova-app/hooks/after_prepare/embed-watchos-app.js`). This hook copies the built watchOS app bundle into the iOS app's Watch folder during the `cordova prepare ios` step.
 - To rebuild the watchOS app and embed it in the Cordova iOS platform, follow the build instructions in `.github/copilot-instructions.md` section "If making changes to the watchOS example app".
 - The bundle ID pattern must match the iOS companion app: if the iOS app is `uk.co.workingedge.cordova.plugin.wearable.example`, the watch app should be `uk.co.workingedge.cordova.plugin.wearable.example.watchkitapp`.
 - The watch app is configured as a paired watch app (not standalone), meaning it requires the companion iOS app to be installed.
 
-Runtime behaviors
------------------
+# Runtime behaviors
 
-### UI Screens
+## UI Screens
 
 The app uses a `TabView` with two screens:
 
@@ -142,7 +184,7 @@ The app uses a `TabView` with two screens:
    - Shows a brief checkmark confirmation after sending
    - Uses `WCSession.sendMessage` when phone is reachable, falls back to `transferUserInfo` when not
 
-### Connectivity Indicator
+## Connectivity Indicator
 
 - **Top-right status indicator**: Small circle in the top-right corner
   - Green: Connected (heartbeat fresh)
@@ -150,28 +192,28 @@ The app uses a `TabView` with two screens:
   - Connectivity is determined by heartbeat freshness (not native WCSession reachability)
   - This ensures the watch respects the phone's `stopConnectivity()` call
 
-### Received Message Dialog
+## Received Message Dialog
 
 - When a user message is received from the phone, a full-screen dismissible alert is shown
 - Only messages with `type: "message"` or plain text payloads are displayed
 - Internal heartbeat messages (`{ "heartbeat": "phone" }`) are filtered out
 - The dialog shows the message text and a "Dismiss" button
 
-### Connectivity Polling
+## Connectivity Polling
 
 The `AppViewModel` polls connectivity state every second:
 - Subscribes to `WatchConnectClient.connectivityPublisher`
 - Updates the `connected` property which drives the UI status indicator
 - Connectivity is based purely on heartbeat freshness (phone must be sending heartbeats)
 
-### Heartbeat Mechanism
+## Heartbeat Mechanism
 
 - **Watch→Phone**: 1-second timer sends `{ "heartbeat": "watch" }` payload via `sendMessage`
 - **Phone→Watch**: Phone responds with `{ "heartbeat": "phone" }` embedded in applicationContext
 - **Freshness threshold**: 4 seconds (if no phone heartbeat received in 4s, mark as disconnected)
 - **Backoff**: If live messaging (`sendMessage`) fails, backs off for 5 seconds and uses `transferUserInfo`
 
-### State Synchronization
+## State Synchronization
 
 The watch uses a StateSync implementation that mirrors the iOS plugin's StateSync:
 
@@ -200,8 +242,7 @@ When the phone toggles a button:
 5. `StateViewModel` observes the materialized state and updates button UI
 6. Watch sends acknowledgment back to phone
 
-UI tests
---------
+# UI tests
 
 Unit tests are included under `Wearable Plugin watchOS example Watch AppTests/`:
 
@@ -217,10 +258,9 @@ xcodebuild test -scheme "Wearable Plugin watchOS example Watch App" -destination
 
 The tests are intentionally small smoke tests and can be extended to verify state synchronization, message handling, and connectivity state transitions.
 
-Architecture
-------------
+# Architecture
 
-### Key Components
+## Key Components
 
 - **WatchConnectClient.swift**: WCSession wrapper providing:
   - Session activation and lifecycle management
@@ -271,7 +311,7 @@ Architecture
   - `Logger.swift`: Multi-level logging (verbose, debug, info, warn, error)
   - `JsonPointer.swift`: JSON Pointer (RFC 6901) path resolution utility
 
-### Data Flow
+## Data Flow
 
 1. **User interaction** (tap Alpha button):
    - `StateView` → `StateViewModel.setAlpha(!alphaSelected)`
@@ -298,10 +338,9 @@ Architecture
    - `AppViewModel` → observes receivedMessagePublisher, sets `receivedMessage` property
    - `ContentView` → `.receivedMessageAlert` modifier shows dialog
 
-Debugging
----------
+# Debugging
 
-### Logging
+## Logging
 
 All components use the `Logger` utility for consistent logging. To enable verbose logging:
 
@@ -314,7 +353,7 @@ All components use the `Logger` utility for consistent logging. To enable verbos
    - `[WARN]`: Warnings (backoff, fallback to transferUserInfo)
    - `[ERROR]`: Errors (send failures, applicationContext errors)
 
-### Common Issues
+## Common Issues
 
 1. **Watch shows red status indicator (disconnected)**:
    - Ensure the Cordova iOS app is running on the paired iPhone
@@ -340,7 +379,7 @@ All components use the `Logger` utility for consistent logging. To enable verbos
    - Check that the watch app is embedded in the iOS app via the Cordova hook
    - Rebuild the iOS platform completely if the hook didn't run
 
-### Useful Log Filters
+## Useful Log Filters
 
 When debugging, filter Xcode console output by component:
 
@@ -349,14 +388,13 @@ When debugging, filter Xcode console output by component:
 - **Messages**: Search for "sendMessage", "didReceiveMessage", "receivedMessagePublisher"
 - **ApplicationContext**: Search for "didReceiveApplicationContext", "updateApplicationContext"
 
-### Simulator vs. Physical Device
+## Simulator vs. Physical Device
 
 - **Simulator**: Faster iteration, easier debugging, but WCSession behavior may differ from physical devices
 - **Physical device**: More accurate WCSession behavior, but requires paired iPhone and takes longer to deploy
 - **Recommendation**: Use simulator for UI development, physical device for connectivity/sync testing
 
-Known Limitations
------------------
+## Known Limitations
 
 - **No background refresh**: The watch app does not use `WKApplicationRefreshBackgroundTask`, so state updates may be delayed when the app is backgrounded
 - **No complications**: The app does not provide watch face complications

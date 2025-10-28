@@ -2,10 +2,42 @@
 
 This document describes how to run the automated and manual tests for cordova-plugin-wearable.
 
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**
+
+- [Prerequisites](#prerequisites)
+   - [iOS Testing](#ios-testing)
+   - [Android Testing](#android-testing)
+   - [Required Plugins](#required-plugins)
+- [Switching Between Test Mode and Normal Mode](#switching-between-test-mode-and-normal-mode)
+   - [Test Mode (Current Configuration)](#test-mode-current-configuration)
+   - [Normal Mode](#normal-mode)
+- [Running Automated Tests](#running-automated-tests)
+   - [Using cordova-paramedic](#using-cordova-paramedic)
+   - [Using VS Code Tasks](#using-vs-code-tasks)
+   - [Manual Test Running](#manual-test-running)
+- [Running Manual Tests](#running-manual-tests)
+   - [Setup Tests](#setup-tests)
+   - [Platform Tests](#platform-tests)
+   - [Messaging Tests](#messaging-tests)
+   - [State Sync Tests](#state-sync-tests)
+- [Test Coverage](#test-coverage)
+- [Debugging Test Failures](#debugging-test-failures)
+   - [Check Prerequisites](#check-prerequisites)
+   - [Enable Logging](#enable-logging)
+   - [Platform Logs](#platform-logs)
+   - [Platform Refresh](#platform-refresh)
+   - [Common Issues](#common-issues)
+- [Continuous Integration](#continuous-integration)
+- [Switching Back to Normal App](#switching-back-to-normal-app)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ## Prerequisites
 
 ### iOS Testing
-You need a paired iPhone + Apple Watch simulator named **"iPhone 17 Pro + Apple Watch 11"**:
+You need a paired iPhone + Apple Watch simulator named **"iPhone 17 Pro"**:
 
 1. Open Xcode
 2. Go to **Window > Devices and Simulators**
@@ -51,7 +83,7 @@ Then run `cordova prepare` to apply the change.
 
 Automated tests validate the plugin API, state sync, and core functionality using Jasmine.
 
-### Using cordova-paramedic (Recommended)
+### Using cordova-paramedic
 
 **Android:**
 ```bash
@@ -60,13 +92,13 @@ cordova-paramedic --platform android --plugin /path/to/cordova-plugin-wearable
 
 **iOS:**
 ```bash
-cordova-paramedic --platform ios --plugin /path/to/cordova-plugin-wearable --target 'iPhone-17-Pro'
+cordova-paramedic --platform ios --plugin /path/to/cordova-plugin-wearable --emulator --target="iPhone-17-Pro, 26.0"
 ```
 
 **Both platforms:**
 ```bash
 cordova-paramedic --platform android --plugin /path/to/cordova-plugin-wearable
-cordova-paramedic --platform ios --plugin /path/to/cordova-plugin-wearable --target 'iPhone-17-Pro'
+cordova-paramedic --platform ios --plugin /path/to/cordova-plugin-wearable --emulator --target="iPhone-17-Pro, 26.0"
 ```
 
 ### Using VS Code Tasks
@@ -183,7 +215,7 @@ cordova platform rm ios --nosave && cordova platform add ios
 - Ensure watch companion app is running
 
 **iOS tests don't find simulator:**
-- Verify simulator name matches "iPhone 17 Pro + Apple Watch 11"
+- Verify simulator name matches "iPhone 17 Pro"
 - Or update test tasks in `.vscode/tasks.json` to match your simulator
 
 ## Continuous Integration
@@ -195,7 +227,7 @@ For CI environments, use `cordova-paramedic` with appropriate flags:
 cordova-paramedic --platform android --plugin ./ --justbuild
 
 # Example: Run with specific timeout
-cordova-paramedic --platform ios --plugin ./ --target 'iPhone-17-Pro' --timeout 600000
+cordova-paramedic --platform ios --plugin ./ --emulator --target="iPhone-17-Pro, 26.0" --timeout 600000
 ```
 
 ## Switching Back to Normal App

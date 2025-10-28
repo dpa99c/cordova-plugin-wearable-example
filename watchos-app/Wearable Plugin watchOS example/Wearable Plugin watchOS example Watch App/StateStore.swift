@@ -7,6 +7,15 @@ public class StateStore {
     private let replicaIdKey = "Wearable_ReplicaId"
     private let peerSeenKey = "Wearable_PeerSeen"
 
+    /// Normalize path by removing leading slashes to ensure consistent storage
+    private func normalizePath(_ path: String) -> String {
+        var normalized = path
+        while normalized.hasPrefix("/") {
+            normalized.removeFirst()
+        }
+        return normalized.isEmpty ? path : normalized  // Don't allow empty paths
+    }
+
     public let replicaId: String
 
     public init(suiteName: String? = nil) {
@@ -28,6 +37,9 @@ public class StateStore {
         replicaId = "watch"
         suite.set(replicaId, forKey: replicaIdKey)
         Logger.debug("StateStore initialized with replicaId=\(replicaId)")
+        
+        // Clean up duplicate path entries from previous bugs
+        cleanupDuplicatePaths()
     }
 
     // MARK: - Entries persistence
@@ -38,6 +50,37 @@ public class StateStore {
             return arr
         }
         return []
+    }
+
+    /// Clean up duplicate path entries (e.g., "alpha", "/alpha", "//alpha") by keeping the latest version
+    private func cleanupDuplicatePaths() {
+        var entries = loadEntries()
+        var normalizedMap: [String: StateEntry] = [:]
+        var changed = false
+
+        for entry in entries {
+            let normalized = normalizePath(entry.path)
+            
+            if entry.path != normalized {
+                Logger.info("StateStore cleaning up duplicate path: \(entry.path) -> \(normalized)")
+                changed = true
+            }
+
+            if let existing = normalizedMap[normalized] {
+                // Keep the entry with the latest version
+                if entry.version > existing.version {
+                    normalizedMap[normalized] = entry
+                }
+            } else {
+                normalizedMap[normalized] = entry
+            }
+        }
+
+        if changed {
+            let cleanedEntries = Array(normalizedMap.values)
+            saveEntries(cleanedEntries)
+            Logger.info("StateStore cleaned up \(cleanedEntries.count) unique paths")
+        }
     }
 
     private func saveEntries(_ entries: [StateEntry]) {
@@ -66,7 +109,8 @@ public class StateStore {
 
     // MARK: - API
     public func getEntry(path: String) -> StateEntry? {
-        return loadEntries().first(where: { $0.path == path })
+        let normalized = normalizePath(path)
+        return loadEntries().first(where: { $0.path == normalized })
     }
 
     public func getAllEntries() -> [StateEntry] {
@@ -81,8 +125,9 @@ public class StateStore {
     /// Apply an entry using LWW semantics. Returns true if the store changed.
     @discardableResult
     public func applyEntry(_ entry: StateEntry) -> Bool {
+        let normalizedPath = normalizePath(entry.path)
         var entries = loadEntries()
-        if let idx = entries.firstIndex(where: { $0.path == entry.path }) {
+        if let idx = entries.firstIndex(where: { $0.path == normalizedPath }) {
             let existing = entries[idx]
             Logger.debug("StateStore applyEntry path=\(entry.path) existing=\(existing.version.ts):\(existing.version.r) new=\(entry.version.ts):\(entry.version.r)")
             // LWW compare versions
@@ -152,9 +197,10 @@ public class StateStore {
 
     // Notification
     private func notifyChange(entry: StateEntry) {
-        var info: [String: Any] = ["path": entry.path, "tombstone": entry.tombstone]
+        let normalizedPath = normalizePath(entry.path)
+        var info: [String: Any] = ["path": normalizedPath, "tombstone": entry.tombstone]
         if let v = entry.value?.toAny() { info["value"] = v }
-        Logger.debug("StateStore posting WearableStateChanged notification for path=\(entry.path) value=\(info["value"] ?? "nil")")
+        Logger.debug("StateStore posting WearableStateChanged notification for path=\(normalizedPath) value=\(info["value"] ?? "nil")")
         NotificationCenter.default.post(name: Notification.Name("WearableStateChanged"), object: nil, userInfo: info)
     }
 }

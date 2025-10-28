@@ -11,7 +11,6 @@ import SwiftUI
 struct Wearable_Plugin_watchOS_example_Watch_AppApp: App {
     @StateObject private var appModel = AppViewModel()
     @Environment(\.scenePhase) private var scenePhase
-    @WKExtensionDelegateAdaptor private var extensionDelegate: ExtensionDelegate
 
     var body: some Scene {
         WindowGroup {
@@ -21,8 +20,6 @@ struct Wearable_Plugin_watchOS_example_Watch_AppApp: App {
                     // Activate the WatchConnectivity client when the app appears
                     WatchConnectClient.shared.activate()
                     Logger.info("WatchConnectClient activated")
-                    // Schedule background refresh
-                    extensionDelegate.scheduleBackgroundRefresh()
                 }
                 .onDisappear {
                     // Stop heartbeat when app is backgrounded/removed (best-effort)

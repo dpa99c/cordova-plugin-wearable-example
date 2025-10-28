@@ -457,6 +457,15 @@ class RealWearableClient(private val context: Context) : WearableClient,
         }
     }
 
+    /** Request the peer to send its current state snapshot. */
+    override fun requestSnapshot() {
+        try {
+            stateSync?.requestSnapshot()
+        } catch (e: Exception) {
+            Log.w(TAG, "requestSnapshot failed", e)
+        }
+    }
+
 
     /**
      * Send a heartbeat message to the phone: { "heartbeat": "watch" }

@@ -3,12 +3,29 @@
   "displayName": "cordova-plugin-wearable example",
   "version": "1.0.0",
   "description": "An example Apache Cordova app project to demonstrate usage of cordova-plugin-wearable",
+  "scripts": {
+    "prepare": "cordova prepare",
+    "platform:readd:android": "cordova platform rm android --nosave && cordova platform add android",
+    "platform:rebuild:android": "cordova platform rm android --nosave && cordova platform add android && cordova build android",
+    "platform:readd:ios": "cordova platform rm ios --nosave && cordova platform add ios && cordova prepare ios",
+    "platform:rebuild:ios": "cordova platform rm ios --nosave && cordova platform add ios && cordova prepare ios && cd platforms/ios && xcodebuild -workspace \"Wearable Plugin example.xcworkspace\" -scheme \"Wearable Plugin example\" -configuration Debug -destination generic/platform=iOS \"CODE_SIGN_IDENTITY=''\" CODE_SIGNING_REQUIRED=NO \"CODE_SIGN_ENTITLEMENTS=''\" CODE_SIGNING_ALLOWED=NO",
+    "platform:readd:both": "npm run platform:readd:android && npm run platform:readd:ios",
+    "platform:rebuild:both": "npm run platform:rebuild:android && npm run platform:rebuild:ios",
+    "build:wearos": "cd ../wearos-app && ./gradlew :wear:assembleDebug",
+    "build:watchos": "cd \"../watchos-app/Wearable Plugin watchOS example\" && xcodebuild -scheme \"Wearable Plugin watchOS example Watch App\" -configuration Debug -destination 'generic/platform=watchOS' build",
+    "build:watchos:clean": "cd \"../watchos-app/Wearable Plugin watchOS example\" && xcodebuild -scheme \"Wearable Plugin watchOS example Watch App\" -configuration Debug -destination 'generic/platform=watchOS' clean build",
+    "test:wearos": "cd ../wearos-app && ./gradlew :wear:testDebugUnitTest",
+    "test:watchos": "cd \"../watchos-app/Wearable Plugin watchOS example\" && xcodebuild test -scheme \"Wearable Plugin watchOS example Watch App\" -destination 'platform=watchOS Simulator,name=Apple Watch Series 10 (46mm)'",
+    "test:install-plugins": "cordova plugin add cordova-plugin-test-framework && cordova plugin add ../../tests",
+    "test:manual:android": "cordova platform add android && cordova run android",
+    "test:manual:ios": "cordova platform add ios && cordova run ios --buildFlag=\"-destination 'platform=iOS Simulator,name=iPhone 17 Pro + Apple Watch 11'\""
+  },
   "devDependencies": {
     "cordova-android": "^14.0.1",
     "cordova-ios": "^7.1.1",
-    "cordova-plugin-test-framework": "^1.1.6",
-    "cordova-plugin-wearable": "file:../",
-    "cordova-plugin-wearable-tests": "file:../../tests",
+    "cordova-plugin-test-framework": "github:dpa99c/cordova-plugin-test-framework",
+    "cordova-plugin-wearable": "file:../../cordova-plugin-wearable",
+    "cordova-plugin-wearable-tests": "file:../../cordova-plugin-wearable/tests",
     "fs-extra": "^11.3.2",
     "xcode": "^3.0.1"
   },
@@ -19,8 +36,8 @@
     ],
     "plugins": {
       "cordova-plugin-wearable": {},
-      "cordova-plugin-test-framework": {},
-      "cordova-plugin-wearable-tests": {}
+      "cordova-plugin-wearable-tests": {},
+      "cordova-plugin-test-framework": {}
     }
   }
 }

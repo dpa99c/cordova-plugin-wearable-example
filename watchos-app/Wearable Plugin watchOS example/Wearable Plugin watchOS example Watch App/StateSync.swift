@@ -49,8 +49,9 @@ final class StateSync {
             Logger.debug("StateSync bootstrap with cached context keys: \(Array(bootstrap.keys))")
             handleApplicationContext(bootstrap)
         }
-        // Send snapshot to synchronize state on reconnect
+        // Bi-directional handshake: send our snapshot and request peer's snapshot
         sendSnapshot()
+        requestPeerSnapshot()
     }
 
     func stop() {
@@ -83,8 +84,8 @@ final class StateSync {
         payload["opId"] = opId
         payload["ts"] = Int64(Date().timeIntervalSince1970 * 1000)
 
-        if let value = entry.value, let data = try? JSONEncoder().encode(value), let json = String(data: data, encoding: .utf8) {
-            payload["value"] = json
+        if let value = entry.value {
+            payload["value"] = value.toAny()
         }
 
         let key = basePath + "/op/" + opId
@@ -125,8 +126,8 @@ final class StateSync {
         for entry in store.getAllEntries() {
             if entry.tombstone { continue }
             var item: [String: Any] = [:]
-            if let v = entry.value, let d = try? JSONEncoder().encode(v), let s = String(data: d, encoding: .utf8) {
-                item["value"] = s
+            if let v = entry.value {
+                item["value"] = v.toAny()
             }
             item["version"] = ["ts": entry.version.ts, "r": entry.version.r]
             snapshot[entry.path] = item
@@ -158,6 +159,10 @@ final class StateSync {
             } else if key.contains("/ack/") {
                 Logger.verbose("StateSync processing ack key: \(key)")
                 processAck(value)
+            } else if key.contains("/request/") {
+                if let payload = value as? [String: Any], let type = payload["type"] as? String, type == "requestSnapshot" {
+                    handleSnapshotRequest()
+                }
             }
         }
     }
@@ -186,6 +191,9 @@ final class StateSync {
                     Logger.debug("StateSync handling message snapshot")
                     processSnapshot(snapshot)
                 }
+            case "requestSnapshot":
+                Logger.debug("StateSync handling requestSnapshot message")
+                handleSnapshotRequest()
             default:
                 Logger.verbose("Unhandled message type: \(type)")
             }
@@ -207,7 +215,11 @@ final class StateSync {
 
         let version = Version(ts: ts, r: r)
         var codableValue: CodableValue? = nil
-        if let valueStr = payload["value"] as? String, let data = valueStr.data(using: .utf8) {
+        
+        // Try to get value - could be native type (from iOS) or JSON string (from watch or legacy)
+        if let val = payload["value"] {
+            codableValue = CodableValue.from(any: val)
+        } else if let valueStr = payload["value"] as? String, let data = valueStr.data(using: .utf8) {
             codableValue = try? JSONDecoder().decode(CodableValue.self, from: data)
         }
 
@@ -243,7 +255,11 @@ final class StateSync {
 
             let version = Version(ts: ts, r: r)
             var codableValue: CodableValue? = nil
-            if let valueStr = item["value"] as? String, let data = valueStr.data(using: .utf8) {
+            
+            // Try to get value - could be native type (from iOS) or JSON string (legacy)
+            if let val = item["value"] {
+                codableValue = CodableValue.from(any: val)
+            } else if let valueStr = item["value"] as? String, let data = valueStr.data(using: .utf8) {
                 codableValue = try? JSONDecoder().decode(CodableValue.self, from: data)
             }
 
@@ -269,5 +285,24 @@ final class StateSync {
                   let r = versionDict["r"] as? String else { continue }
             store.recordPeerSeen(peerReplicaId: peerReplicaId, path: path, version: Version(ts: ts, r: r))
         }
+    }
+
+    private func requestPeerSnapshot() {
+        let payload: [String: Any] = [
+            "type": "requestSnapshot",
+            "fromReplica": "watchos"
+        ]
+        let key = basePath + "/request/" + UUID().uuidString
+        Logger.debug("Requesting peer snapshot via applicationContext")
+        client.updateApplicationContext([key: payload])
+    }
+
+    public func requestSnapshot() {
+        requestPeerSnapshot()
+    }
+
+    private func handleSnapshotRequest() {
+        Logger.debug("Received snapshot request, sending snapshot")
+        sendSnapshot()
     }
 }

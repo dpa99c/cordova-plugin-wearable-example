@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Wearable Plugin example</string>
+    <string name="title_activity_main">Wearable Plugin example</string>
+    <string name="package_name">uk.co.workingedge.cordova.plugin.wearable.example</string>
+    <string name="custom_url_scheme">uk.co.workingedge.cordova.plugin.wearable.example</string>
+</resources>

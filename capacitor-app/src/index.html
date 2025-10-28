@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: https://ssl.gstatic.com 'unsafe-eval' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; media-src *; img-src 'self' data: content:;">
+        <meta name="format-detection" content="telephone=no">
+        <meta name="msapplication-tap-highlight" content="no">
+        <meta
+            name="viewport"
+            content="viewport-fit=cover, width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no"
+        />
+        <link rel="stylesheet" href="./css/index.css">
+        <script src="./js/index.js" type="module"></script>
+    </head>
+    <body>
+        <div class="title section">
+            <h1>Cordova Wearable Test</h1>
+        </div>
+        
+        <div class="connection buttons section">
+            <div class="buttons-container">
+                <button id="connect">Connect</button>
+                <button id="disconnect" class="selected">Disconnect</button>
+            </div>
+        </div>
+
+        <div class="state-sync buttons section">
+            <h2>State sync</h2>
+            <p>Press the buttons below to toggle the selection state in the watch app, or press the buttons on the watch app to toggle the state in the phone app.</p>
+            <div class="buttons-container">
+                <button id="alpha">Alpha</button>
+                <button id="beta">Beta</button>
+            </div>
+        </div>
+
+        <div class="message buttons section">
+            <h2>Messages</h2>
+            <p>Press the button below to send a message to the watch app.</p>
+            <div class="buttons-container">
+                <button id="message">Send Message</button>
+            </div>
+        </div>
+
+        <div class="log section">
+            <h2>Interaction Log</h2>
+            <button onclick="clearWatchLog()">Clear log</button>
+            <hr/>
+            <div id="watch-log"></div>
+        </div>
+    </body>
+</html>

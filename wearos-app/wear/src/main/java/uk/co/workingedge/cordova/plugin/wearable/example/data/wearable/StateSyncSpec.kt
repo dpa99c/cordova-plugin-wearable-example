@@ -21,6 +21,7 @@ object StateSyncSpec {
         const val TOMBSTONE = "tombstone"
 
         const val SEEN = "seen"
+        const val REQUEST_SNAPSHOT = "requestSnapshot"
 
         const val C = "c"
         const val R = "r"

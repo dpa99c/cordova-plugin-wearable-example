@@ -30,4 +30,7 @@ interface WearableClient {
 
     /** Trigger an immediate state snapshot send (if state sync is active). */
     fun sendSnapshot()
+
+    /** Request the peer to send its current state snapshot. */
+    fun requestSnapshot()
 }
